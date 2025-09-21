@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Farming – Soil Monitoring Dashboard</title>
+    <meta http-equiv="refresh" content="3">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2d5f7d;
+        }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2d5f7d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        .low-moisture {
+            background-color: #ffdddd;
+            color: #d00;
+            font-weight: bold;
+        }
+
+        .ok-moisture {
+            background-color: #ddffdd;
+            color: #080;
+        }
+
+        @media only screen and (max-width: 600px) {
+            body { margin: 10px; }
+            table, th, td { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1> IOT Smart Farming Dashboard</h1>
+    <h2>Soil, Temperature & Humidity Monitoring</h2>
+
+    <div class="stats">
+        <p><strong>Auto Refreshes Every 3 Seconds</strong></p>
+        <p>Latest 10 Records Displayed Below</p>
+    </div>
+
+    <table>
+        <tr>
+            <th>Soil Moisture</th>
+            <th>Temperature (°C)</th>
+            <th>Humidity (%)</th>
+            <th>Recorded Time</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td class="{% if row[0] < 300 %}low-moisture{% else %}ok-moisture{% endif %}">{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
